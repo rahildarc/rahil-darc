@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rahil Darc | Cyber Engineering & High-ROI Digital Growth</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <canvas id="hacker-bg" data-rain-only aria-hidden="true"></canvas>
+
+    <!-- Top Navigation -->
+    <nav class="navbar">
+        <a href="index.html" class="brand">
+            <div class="brand-logo">GEEK</div>
+            <div class="brand-title">
+                <strong>Rahil<span>Darc</span></strong><br>
+                <small style="font-size:10px;color:#94a3b8;letter-spacing:1px;">CYBER & DIGITAL ARCHITECTURE</small>
+            </div>
+        </a>
+        <div class="nav-actions">
+            <span class="status-pill">● ACCEPTING CLIENTS</span>
+            <a href="#inquiry" class="btn-cyan">Scope Project →</a>
+            <button class="btn-outline" onclick="toggleHUD()">☰</button>
+        </div>
+    </nav>
+
+    <!-- Command HUD Drawer -->
+    <aside id="hudDrawer" class="hud-drawer">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:20px;">
+            <span style="color:var(--cyan);font-family:monospace;">● // COMMAND HUD V2.6</span>
+            <button class="btn-outline" onclick="toggleHUD()">✕ ESC</button>
+        </div>
+        <small style="color:var(--text-muted);font-family:monospace;">01 // MULTI-PAGE NAVIGATION</small>
+        <a href="index.html" class="hud-link">Home & Interactive Estimator</a>
+        <a href="services.html" class="hud-link">Capabilities & Tech Arsenal</a>
+        <a href="portfolio.html" class="hud-link">Proven Platforms & Case Studies</a>
+        <a href="admin.html" class="hud-link" style="border-color:var(--emerald);">⚡ Client CRM Admin Panel</a>
+
+        <small style="color:var(--text-muted);font-family:monospace;display:block;margin-top:20px;">02 // RAHIL DARC DIRECT LINKS</small>
+        <a href="https://github.com/rahildarc" target="_blank" class="hud-link">GitHub // @rahildarc</a>
+        <a href="https://t.me/YOUR_TELEGRAM_USERNAME" target="_blank" class="hud-link">Telegram Direct</a>
+        <a href="https://wa.me/91XXXXXXXXXX" target="_blank" class="hud-link">WhatsApp Hotline</a>
+    </aside>
+
+    <!-- Hero Section -->
+    <header class="container hero">
+        <span class="badge hero-badge"><span aria-hidden="true"></span>Next-gen software, cyber automation &amp; growth</span>
+        <h1>Architecting High-Velocity Web Apps & <span>High-ROI Digital Growth.</span></h1>
+        <p style="color:var(--text-muted);max-width:680px;margin-bottom:28px;">
+            We bridge elite full-stack software engineering, custom Python & Telegram automation bots, and aggressive performance marketing to turn ambitious brands into category leaders.
+        </p>
+        <div style="display:flex;gap:12px;flex-wrap:wrap;">
+            <a href="#estimator" class="btn-cyan">Estimate Project Cost →</a>
+            <a href="services.html" class="btn-outline">Explore Capabilities</a>
+            <a href="https://wa.me/91XXXXXXXXXX" target="_blank" class="btn-outline">WhatsApp Instant</a>
+        </div>
+
+        <!-- Metrics Strip -->
+        <div class="grid-4" style="margin-top:42px;">
+            <div class="card"><h2 style="color:var(--cyan);">350%+</h2><small>Organic Traffic Lift</small></div>
+            <div class="card"><h2 style="color:var(--cyan);">4.8x</h2><small>Average ROAS</small></div>
+            <div class="card"><h2 style="color:var(--cyan);">&lt; 0.8s</h2><small>Page Load Speed</small></div>
+            <div class="card"><h2 style="color:var(--cyan);">50+</h2><small>Systems Shipped</small></div>
+        </div>
+
+        <!-- Live Telemetry Code Window -->
+        <div class="code-window">
+            <div style="display:flex;justify-content:space-between;margin-bottom:12px;color:#94a3b8;">
+                <span>● ● ● &nbsp; rahildarc-telemetry-hub.io</span>
+                <span style="color:var(--emerald);">LIVE JSON</span>
+            </div>
+            <pre style="overflow-x:auto;">
+import { architectWebEngine, deployTelegramCRM } from '@rahildarc/core';
+
+const project = await architectWebEngine({
+  leadArchitect: 'Rahil Darc',
+  stack: ['FastAPI', 'Next.js', 'Telegram Bot API', 'Tailwind'],
+  securityHardening: true,
+  sla: '99.9% Uptime Guaranteed'
+});
+
+✔ System Ready. Zero Latency. Conversions Activated.
+            </pre>
+        </div>
+    </header>
+
+    <!-- Interactive Scope Estimator -->
+    <section id="estimator" class="container">
+        <span class="badge">INTERACTIVE PLANNER</span>
+        <h2 style="margin-bottom:20px;">Estimate Your Project Scope & Timeline</h2>
+        <div class="grid-2">
+            <div class="card">
+                <h4 style="margin-bottom:12px;color:var(--cyan);">1. Select Primary Objective</h4>
+                <button class="option-btn active" onclick="selectScope(this, 'Custom Web Application', '3–5 Weeks', '₹60k – ₹1.5L')">Custom Web Application</button>
+                <button class="option-btn" onclick="selectScope(this, 'Python Automation & Telegram Bot', '1–2 Weeks', '₹25k – ₹75k')">Python Automation & Telegram Bot</button>
+                <button class="option-btn" onclick="selectScope(this, 'Full-Stack Web + Client CRM Suite', '4–6 Weeks', '₹1.2L – ₹2.5L')">Full-Stack Web + Client CRM Suite</button>
+                <button class="option-btn" onclick="selectScope(this, 'Digital Growth & SEO Engine', 'Ongoing Monthly', '₹40k / month')">Digital Growth & SEO Engine</button>
+            </div>
+            <div class="card">
+                <span class="badge">PROJECT ARCHITECTURE PREVIEW</span>
+                <h3 id="previewTitle">Custom Web Application</h3>
+                <div class="grid-2" style="margin:18px 0;">
+                    <div style="background:#060b16;padding:12px;border-radius:8px;">
+                        <small style="color:var(--text-muted);">ESTIMATED VELOCITY</small>
+                        <p id="previewTime" style="color:var(--cyan);font-weight:bold;">3–5 Weeks</p>
+                    </div>
+                    <div style="background:#060b16;padding:12px;border-radius:8px;">
+                        <small style="color:var(--text-muted);">ESTIMATED INVESTMENT</small>
+                        <p id="previewBudget" style="color:var(--emerald);font-weight:bold;">₹60k – ₹1.5L</p>
+                    </div>
+                </div>
+                <ul style="list-style:none;color:var(--text-muted);font-size:14px;margin-bottom:20px;">
+                    <li>✔ 100/100 Core Web Vitals & Cyberpunk UI</li>
+                    <li>✔ Python FastAPI + Telegram Instant Lead Alerts</li>
+                    <li>✔ Dedicated Client Management Dashboard</li>
+                </ul>
+                <a href="#inquiry" class="btn-cyan" style="display:block;text-align:center;">Apply This Scope To Inquiry →</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Client Inquiry Form (Connected to Python FastAPI + Telegram) -->
+    <section id="inquiry" class="container">
+        <div class="card">
+            <span class="badge">DIRECT ARCHITECT ACCESS</span>
+            <h2>Launch Project Inquiry</h2>
+            <p style="color:var(--text-muted);margin-bottom:20px;">
+                Submitting this form saves your project directly into Rahil Darc's Python CRM and triggers an instant Telegram alert.
+            </p>
+            <form id="inquiryForm">
+                <div class="grid-2">
+                    <div>
+                        <label>Your Name *</label>
+                        <input type="text" id="clientName" placeholder="e.g. Aarav Sharma" required>
+                    </div>
+                    <div>
+                        <label>Business Email *</label>
+                        <input type="email" id="clientEmail" placeholder="name@company.com" required>
+                    </div>
+                </div>
+                <div class="grid-2">
+                    <div>
+                        <label>Phone / WhatsApp Number</label>
+                        <input type="text" id="clientPhone" placeholder="+91-9876543210">
+                    </div>
+                    <div>
+                        <label>Primary Focus</label>
+                        <input type="text" id="clientFocus" value="Custom Web Application">
+                    </div>
+                </div>
+                <label>Expected Investment Range</label>
+                <select id="clientBudget">
+                    <option value="₹25k - ₹60k (Automation / MVP)">₹25k - ₹60k (Automation / MVP)</option>
+                    <option value="₹60k - ₹1.5L (Full-Stack Web + Bot)">₹60k - ₹1.5L (Full-Stack Web + Bot)</option>
+                    <option value="₹1.5L+ (Enterprise Custom System)">₹1.5L+ (Enterprise Custom System)</option>
+                </select>
+                <label>Project Goals & Specific Requirements</label>
+                <textarea id="clientReq" rows="4" placeholder="Describe your software, website, or automation requirements..." required></textarea>
+                <button type="submit" class="btn-cyan" style="width:100%;">Submit Project Inquiry & Notify Telegram →</button>
+            </form>
+            <p id="formResponse" style="margin-top:14px;color:var(--emerald);font-weight:bold;"></p>
+        </div>
+    </section>
+
+    <script src="js/matrix-skull.js"></script>
+    <script src="js/app.js"></script>
+</body>
+</html>

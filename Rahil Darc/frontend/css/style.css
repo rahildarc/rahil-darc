@@ -1,0 +1,324 @@
+:root {
+    --bg-dark: #030712;
+    --card-bg: rgba(10, 17, 32, 0.82);
+    --card-border: rgba(0, 240, 255, 0.16);
+    --cyan: #00f0ff;
+    --emerald: #10b981;
+    --green-blue: linear-gradient(105deg, #5ce8a1, #60b5ff);
+    --text-main: #f8fafc;
+    --text-muted: #94a3b8;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+body {
+    isolation: isolate;
+    background-color: var(--bg-dark);
+    color: var(--text-main);
+    overflow-x: hidden;
+    line-height: 1.6;
+}
+
+#hacker-bg {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    z-index: -1;
+    pointer-events: none;
+}
+
+/* Navbar */
+.navbar {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 14px 6%;
+    background: rgba(3, 7, 18, 0.85);
+    backdrop-filter: blur(14px);
+    border-bottom: 1px solid transparent;
+    border-image: var(--green-blue) 1;
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    text-decoration: none;
+    color: var(--text-main);
+}
+
+.brand-logo {
+    padding-inline: 10px;
+    height: 38px;
+    background: var(--green-blue);
+    color: var(--bg-dark);
+    font-family: monospace;
+    font-size: 14px;
+    font-weight: 900;
+    letter-spacing: 0.06em;
+    border-radius: 8px;
+    display: grid;
+    place-items: center;
+}
+
+.brand-title span {
+    color: var(--cyan);
+}
+
+.nav-actions {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.status-pill {
+    font-size: 11px;
+    font-family: monospace;
+    padding: 6px 12px;
+    border-radius: 999px;
+    background: rgba(16, 185, 129, 0.12);
+    border: 1px solid rgba(16, 185, 129, 0.4);
+    color: var(--emerald);
+}
+
+@media (max-width: 560px) {
+    .navbar, .nav-actions {
+        flex-wrap: wrap;
+        gap: 8px;
+    }
+}
+
+.btn-cyan {
+    background: linear-gradient(90deg, #00f0ff, #0ea5e9);
+    color: #030712;
+    font-weight: 700;
+    padding: 10px 18px;
+    border-radius: 8px;
+    border: none;
+    cursor: pointer;
+    text-decoration: none;
+    font-size: 14px;
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.btn-cyan:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 0 20px rgba(0, 240, 255, 0.45);
+}
+
+.btn-outline {
+    background: rgba(15, 23, 42, 0.8);
+    color: var(--text-main);
+    border: 1px solid var(--card-border);
+    padding: 10px 18px;
+    border-radius: 8px;
+    text-decoration: none;
+    font-size: 14px;
+    cursor: pointer;
+}
+
+/* Command HUD Side Drawer (Matching Screenshot 8) */
+.hud-drawer {
+    position: fixed;
+    top: 0;
+    right: -360px;
+    width: 340px;
+    height: 100vh;
+    background: rgba(5, 10, 22, 0.97);
+    border-left: 1px solid var(--card-border);
+    z-index: 200;
+    padding: 24px;
+    transition: right 0.3s ease;
+    overflow-y: auto;
+}
+
+.hud-drawer.open {
+    right: 0;
+}
+
+.hud-link {
+    display: block;
+    padding: 12px;
+    margin: 8px 0;
+    background: rgba(15, 23, 42, 0.7);
+    border: 1px solid rgba(255, 255, 255, 0.06);
+    border-radius: 8px;
+    color: var(--text-main);
+    text-decoration: none;
+    font-size: 14px;
+}
+
+.hud-link:hover {
+    border-color: var(--cyan);
+}
+
+/* Sections & Cards */
+.container {
+    max-width: 1180px;
+    margin: 0 auto;
+    padding: 60px 6%;
+}
+
+.badge {
+    display: inline-block;
+    font-family: monospace;
+    font-size: 11px;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    padding: 5px 12px;
+    border-radius: 6px;
+    background: rgba(0, 240, 255, 0.1);
+    border: 1px solid rgba(0, 240, 255, 0.3);
+    color: var(--cyan);
+    margin-bottom: 16px;
+}
+
+.hero {
+    position: relative;
+    isolation: isolate;
+}
+
+.hero::before {
+    content: "";
+    position: absolute;
+    inset: 12px 4% auto auto;
+    width: min(53%, 520px);
+    aspect-ratio: 8 / 7;
+    z-index: -1;
+    pointer-events: none;
+    background: url("../assets/golden-hacker.svg") center / contain no-repeat;
+    mask-image: linear-gradient(90deg, transparent, #fff 32%);
+    opacity: 0.86;
+}
+
+.hero-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 8px 14px;
+    background: linear-gradient(110deg, #30200f, #161019);
+    border-color: #a77435;
+    color: #ffdc8a;
+    box-shadow: inset 0 1px rgba(255, 229, 159, 0.13);
+    font-weight: 700;
+}
+
+.hero-badge span {
+    flex: 0 0 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: #ffda80;
+    box-shadow: 0 0 9px #d8963e;
+}
+
+.hero h1 {
+    max-width: 790px;
+}
+
+@media (max-width: 760px) {
+    .hero::before {
+        inset: 52px 0 auto auto;
+        width: min(88%, 420px);
+        opacity: 0.34;
+    }
+}
+
+h1 {
+    font-size: clamp(2.1rem, 4.5vw, 3.6rem);
+    line-height: 1.15;
+    margin-bottom: 18px;
+}
+
+h1 span {
+    color: var(--cyan);
+}
+
+.hero h1 span {
+    background: var(--green-blue);
+    background-clip: text;
+    color: transparent;
+}
+
+.grid-2 {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(310px, 1fr));
+    gap: 22px;
+}
+
+.grid-4 {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+    gap: 16px;
+}
+
+.card {
+    background: var(--card-bg);
+    border: 1px solid var(--card-border);
+    border-radius: 14px;
+    padding: 24px;
+    backdrop-filter: blur(12px);
+}
+
+.code-window {
+    background: #060b16;
+    border: 1px solid var(--card-border);
+    border-radius: 12px;
+    padding: 18px;
+    font-family: monospace;
+    font-size: 13px;
+    color: #38bdf8;
+    margin-top: 32px;
+}
+
+/* Estimator Options */
+.option-btn {
+    width: 100%;
+    text-align: left;
+    padding: 14px 16px;
+    margin-bottom: 10px;
+    background: rgba(15, 23, 42, 0.75);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 10px;
+    color: var(--text-main);
+    cursor: pointer;
+}
+
+.option-btn.active {
+    border-color: var(--cyan);
+    background: rgba(0, 240, 255, 0.12);
+}
+
+/* Form Inputs */
+input, select, textarea {
+    width: 100%;
+    padding: 12px;
+    margin-top: 6px;
+    margin-bottom: 16px;
+    background: rgba(15, 23, 42, 0.9);
+    border: 1px solid var(--card-border);
+    border-radius: 8px;
+    color: #fff;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 20px;
+}
+
+th, td {
+    padding: 12px;
+    border-bottom: 1px solid var(--card-border);
+    text-align: left;
+    font-size: 14px;
+}

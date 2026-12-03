@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Client CRM Command | Rahil Darc</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <canvas id="hacker-bg"></canvas>
+    <nav class="navbar">
+        <a href="index.html" class="brand"><div class="brand-logo">GEEK</div><strong>Rahil<span>Darc</span> // CRM</strong></a>
+        <div class="nav-actions">
+            <button onclick="loadClients()" class="btn-outline">↻ Refresh Data</button>
+            <a href="index.html" class="btn-cyan">← Back to Site</a>
+        </div>
+    </nav>
+
+    <section class="container">
+        <span class="badge">PYTHON FASTAPI + SQLITE BACKEND</span>
+        <h1>Client Management Command Center</h1>
+        <div class="card" style="overflow-x:auto;margin-top:24px;">
+            <table>
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Client</th>
+                        <th>Contact</th>
+                        <th>Project Focus</th>
+                        <th>Budget</th>
+                        <th>Status</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody id="clientTableBody">
+                    <tr><td colspan="7">Connecting to Python backend at http://127.0.0.1:8000...</td></tr>
+                </tbody>
+            </table>
+        </div>
+    </section>
+
+    <script src="js/matrix-skull.js"></script>
+    <script>
+        const API_URL = "http://127.0.0.1:8000/api/clients";
+
+        async function loadClients() {
+            const tbody = document.getElementById("clientTableBody");
+            try {
+                const res = await fetch(API_URL);
+                const clients = await res.json();
+                if (clients.length === 0) {
+                    tbody.innerHTML = "<tr><td colspan='7'>No clients recorded yet.</td></tr>";
+                    return;
+                }
+                tbody.innerHTML = clients.map(c => `
+                    <tr>
+                        <td>#${c.id}</td>
+                        <td><strong>${c.name}</strong><br><small style="color:#94a3b8">${c.created_at}</small></td>
+                        <td>${c.email}<br><small>${c.phone}</small></td>
+                        <td>${c.primary_focus}<br><small style="color:#94a3b8">${c.requirements}</small></td>
+                        <td>${c.budget}</td>
+                        <td><span class="badge">${c.status}</span></td>
+                        <td>
+                            <select onchange="updateStatus(${c.id}, this.value)" style="margin:0;padding:6px;">
+                                <option value="New Lead" ${c.status === 'New Lead' ? 'selected' : ''}>New Lead</option>
+                                <option value="In Progress" ${c.status === 'In Progress' ? 'selected' : ''}>In Progress</option>
+                                <option value="Completed" ${c.status === 'Completed' ? 'selected' : ''}>Completed</option>
+                            </select>
+                        </td>
+                    </tr>
+                `).join("");
+            } catch (err) {
+                tbody.innerHTML = "<tr><td colspan='7' style='color:#f87171;'>Backend offline. Start FastAPI server using: uvicorn main:app --reload</td></tr>";
+            }
+        }
+
+        async function updateStatus(id, status) {
+            await fetch(`${API_URL}/${id}`, {
+                method: "PATCH",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({ status })
+            });
+            loadClients();
+        }
+
+        loadClients();
+    </script>
+</body>
+</html>

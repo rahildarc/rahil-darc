@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 420">
+    <defs>
+        <radialGradient id="signal">
+            <stop stop-color="#bd8739" stop-opacity=".27"/>
+            <stop offset="1" stop-color="#bd8739" stop-opacity="0"/>
+        </radialGradient>
+        <linearGradient id="hood" x1=".15" x2=".82" y2="1">
+            <stop stop-color="#b78b55"/>
+            <stop offset=".27" stop-color="#63482f"/>
+            <stop offset=".51" stop-color="#2b292a"/>
+            <stop offset=".79" stop-color="#1f2631"/>
+            <stop offset="1" stop-color="#111928"/>
+        </linearGradient>
+        <linearGradient id="edge" x1=".21" x2=".76" y2="1">
+            <stop stop-color="#fff0b8"/>
+            <stop offset=".42" stop-color="#bf8c4f"/>
+            <stop offset="1" stop-color="#4d4f58"/>
+        </linearGradient>
+        <linearGradient id="fabric" x1=".2" x2=".75" y2="1">
+            <stop stop-color="#a77845"/>
+            <stop offset=".35" stop-color="#554033"/>
+            <stop offset=".75" stop-color="#2d2a2e"/>
+            <stop offset="1" stop-color="#20242b"/>
+        </linearGradient>
+        <linearGradient id="glass" x2=".9" y2="1">
+            <stop stop-color="#fff1c1"/>
+            <stop offset=".32" stop-color="#e9b767"/>
+            <stop offset=".62" stop-color="#9b602f"/>
+            <stop offset="1" stop-color="#563c40"/>
+        </linearGradient>
+        <linearGradient id="collar" x2="0" y2="1">
+            <stop stop-color="#30313a"/>
+            <stop offset="1" stop-color="#111827" stop-opacity="0"/>
+        </linearGradient>
+        <pattern id="weave" width="6" height="6" patternUnits="userSpaceOnUse">
+            <path d="m0 3 3-3m0 6 3-3" fill="none" stroke="#e4ba7b" stroke-opacity=".18" stroke-width=".65"/>
+        </pattern>
+        <path id="hood-shape" d="M114 259c-10-34-6-68 6-107 13-43 40-88 86-111 23-12 53-17 79-10 44 12 73 49 91 88 22 48 27 95 19 126-6 24-22 40-45 53l-34 12-108 1-49-16c-22-9-39-21-45-36Z"/>
+        <path id="visor" d="M172 159c52-13 123-14 175 1 12 4 17 14 14 25l-6 21c-3 10-12 17-22 17h-140c-12 0-20-6-24-17l-9-25c-3-10 2-19 12-22Z"/>
+        <clipPath id="visor-clip"><use href="#visor"/></clipPath>
+    </defs>
+    <ellipse cx="257" cy="183" rx="218" ry="182" fill="url(#signal)"/>
+    <g fill="none" stroke="#cc9d62">
+        <path d="M88 103V76h28m273 0h27v27M88 285v27h28m273 0h27v-27" opacity=".42"/>
+        <path d="M57 175h36l17-17m296 53h26l13 13h19M112 332h39m236 0h23" opacity=".3"/>
+        <path d="M73 189h20m325 49h32" stroke-dasharray="2 4" opacity=".55"/>
+    </g>
+    <path d="M142 286c-55 16-83 45-98 82l-9 36h425l-12-41c-18-40-55-63-101-78Z" fill="url(#collar)"/>
+    <path d="M141 294c-32 11-64 30-83 62m292-61c36 11 67 29 86 58" fill="none" stroke="#a18462" stroke-opacity=".45"/>
+    <use href="#hood-shape" fill="url(#hood)" stroke="url(#edge)" stroke-width="1.8"/>
+    <path d="M114 248c4-73 43-161 105-192 34-17 70-17 103 1-24-23-56-33-92-24-65 15-114 105-121 178-1 13 0 27 5 37Z" fill="#d4aa73" opacity=".26"/>
+    <path d="M146 248c-10-18-12-48-3-81 12-39 41-77 77-97 26-14 51-17 76-8 43 15 73 61 84 109 7 32 3 55-11 76-10 15-32 31-54 37l-106 3c-27-6-50-17-63-39Z" fill="#181c26" stroke="#9e774e" stroke-width="1.5"/>
+    <path d="M151 172c15-41 44-72 78-88 23-11 45-13 65-6 29 10 48 30 65 64-46-32-131-33-208 30Z" fill="#34313a"/>
+    <use href="#hood-shape" fill="url(#weave)" opacity=".46"/>
+    <path d="M160 206c26 10 69 11 101 11 38 0 75-2 106-12l-7 28c-6 26-34 56-61 69-25 13-56 13-81 2-31-14-52-43-58-70Z" fill="url(#fabric)" stroke="#9a744e" stroke-width="1.2"/>
+    <path d="M173 231c33 8 58 12 88 12 28 0 59-4 87-12m-164 22c26 10 52 15 78 15 27 0 54-6 76-15m-134 22c35 17 74 19 109 0" fill="none" stroke="#ddb479" stroke-opacity=".34" stroke-linecap="round"/>
+    <path d="M177 218c36 12 132 14 173 0l-13 29c-25 12-123 15-148-1Z" fill="url(#weave)"/>
+    <use href="#visor" fill="url(#glass)" stroke="#272635" stroke-width="8"/>
+    <g clip-path="url(#visor-clip)">
+        <path d="m198 151 50-5-46 82h-25Zm64-7 102 6-50 80h-99Z" fill="#fff4d0" opacity=".15"/>
+        <path d="M165 183c59-21 132-19 192-5" fill="none" stroke="#fff0c9" stroke-width="2" stroke-opacity=".7"/>
+        <path d="M179 211h170" stroke="#33293a" stroke-opacity=".42"/>
+    </g>
+    <use href="#visor" fill="none" stroke="#ffe1a0" stroke-opacity=".8" stroke-width="1.4"/>
+    <g fill="none" stroke="#392c3a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+        <path d="m251 187 8 6-8 6m13 1h10"/>
+        <path d="M184 190h9m-7 5h13m129-5h9m-15 5h13" opacity=".5"/>
+    </g>
+    <path d="M114 242c8 25 34 50 71 69L145 351c-7-20-23-33-41-39l26-14c-11-15-17-34-16-56Zm282-7c0 29-11 48-27 61l26 13c-19 8-34 22-43 42l-29-41c35-19 62-45 73-75Z" fill="url(#hood)" stroke="#8b7458" stroke-opacity=".68"/>
+    <path d="M184 313c20 16 49 26 70 24m65-24c-22 16-41 22-58 24m-4 4v41" fill="none" stroke="#c29561" stroke-opacity=".56"/>
+    <path d="M252 342h9v7h-9z" fill="#dab681"/>
+</svg>
